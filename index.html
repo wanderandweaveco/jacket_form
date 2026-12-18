@@ -16,7 +16,8 @@
 
     <br/><hr/>
     <h2>Name (first and last)</h2>
-    <input type="text" id="name" name="name" placeholder="Your name here" style="color: #5f7367;" required/>
+    <input type="text" id="name" name="name" placeholder="Your name here" style="color: #5f7367;" required aria-describedby="name-error" />
+    <p id="name-error" class="name-error" role="alert" hidden>Please enter your first and last name before continuing.</p>
 
 
     <!-- Customization ------------------------------------------------------------------------ -->
@@ -188,13 +189,23 @@
 
 
         function on_submit() {
-            if (!name_input.reportValidity()) {
+            if (!name_input.value.trim()) {
+                name_input.setAttribute("aria-invalid", "true");
+                document.getElementById("name-error").hidden = false;
+                name_input.focus();
                 return false;
             }
 
             window.location.href = "jacket_form.html" + query_params;
             return false;
         }
+
+        name_input.addEventListener("input", function () {
+            if (name_input.value.trim()) {
+                name_input.removeAttribute("aria-invalid");
+                document.getElementById("name-error").hidden = true;
+            }
+        });
 
     </script>
 </body>

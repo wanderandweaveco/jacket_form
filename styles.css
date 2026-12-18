@@ -77,6 +77,11 @@ input[type="text"] {
     background-color: #f5f3e8;
 }
 
+.name-error {
+    color: #f8e4be;
+    margin-top: 0.5rem;
+}
+
 .preview-wrapper {
     height: 100%;
     border: 1px solid #ddd;
