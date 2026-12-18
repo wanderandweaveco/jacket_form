@@ -94,12 +94,17 @@ input[type="text"] {
 .preview {
     width: 100%;
     overflow: hidden;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    aspect-ratio: 1;
+    background: #fff;
 }
 
 .preview img {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: fill;
 }
 
 .cover-image {

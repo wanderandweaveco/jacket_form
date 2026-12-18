@@ -1,7 +1,7 @@
 <!DOCTYPE html> 
 <html lang="en">
 <head>
-    <title>Wander & Weave Co. - Quilted Jacket Request</title>
+    <title>Wander and Weave Co. - Quilted Jacket Request</title>
     <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0"/>
     <link rel="stylesheet" href="styles.css">
     
@@ -33,11 +33,16 @@
                 <div class="preview-column">
                     <div class="preview-wrapper">
                         <div class="preview-title"> Live preview</div>
-                        <div class="preview">
-                            <img id="collar_img" src="" alt="Top portion"/>
-                            <img id="cuff_img" spc="" alt="Middle portion" />
-                            <img id="length_image" src="" alt="Bottom portion" />
-                            <img id="shape_image" src="" alt="Bottom portion" />
+                        <div class="preview" role="img" aria-label="Live preview of your jacket">
+                            <img id="tile_1" src="jacket_image_generator/grid/tile-1.png" alt="">
+                            <img id="tile_2" src="jacket_image_generator/grid/tile-2-hood.png" alt="">
+                            <img id="tile_3" src="jacket_image_generator/grid/tile-3.png" alt="">
+                            <img id="tile_4" src="jacket_image_generator/grid/tile-4.png" alt="">
+                            <img id="tile_5" src="jacket_image_generator/grid/tile-5.png" alt="">
+                            <img id="tile_6" src="jacket_image_generator/grid/tile-6.png" alt="">
+                            <img id="tile_7" src="jacket_image_generator/grid/tile-7-regular_length-rounded-no_cuff.png" alt="">
+                            <img id="tile_8" src="jacket_image_generator/grid/tile-8-regular_rounded.png" alt="">
+                            <img id="tile_9" src="jacket_image_generator/grid/tile-9-regular_length-rounded-no_cuff.png" alt="">
                         </div>
                     </div>
                 </div>
@@ -94,22 +99,27 @@
 
 
     <script>
-        // Map option values to actual image URLs 
         const IMAGE_MAP = {
-            hood: "",
-            collar: "",
-            no_collar: "",
-
-            no_cuff: "",
-            fitted: "",
-            rolled: "",
-
-            regular_length: "",
-            cropped: "",
-
-            rounded: "",
-            square:"",
-        }
+            collar: {
+                hood: "jacket_image_generator/grid/tile-2-hood.png",
+                collar: "jacket_image_generator/grid/tile-2-collar.svg",
+                no_collar: "jacket_image_generator/grid/tile-2-no_collar.svg",
+            },
+            tile_5: {
+                standard: "jacket_image_generator/grid/tile-5.png",
+                collar: "jacket_image_generator/grid/tile-5-collar.svg",
+            },
+            body: {
+                regular_length: {
+                    rounded: "jacket_image_generator/grid/tile-8-regular_rounded.png",
+                    square: "jacket_image_generator/grid/tile-8-regular_square.png",
+                },
+                cropped: {
+                    rounded: "jacket_image_generator/grid/tile-8-cropped_rounded.png",
+                    square: "jacket_image_generator/grid/tile-8-cropped_square.png",
+                },
+            },
+        };
 
         const name_input = document.getElementById("name");
         const collar_select = document.getElementById("collar_select");
@@ -117,10 +127,16 @@
         const length_select = document.getElementById("length_select");
         const shape_select = document.getElementById("shape_select");
  
-        const collar_img = document.getElementById("collar_img");
-        const cuff_img = document.getElementById("cuff_img");
-        const length_img = document.getElementById("length_img");
-        const shape_img = document.getElementById("shape_img");
+        const tile_2 = document.getElementById("tile_2");
+        const tile_5 = document.getElementById("tile_5");
+        const tile_7 = document.getElementById("tile_7");
+        const tile_8 = document.getElementById("tile_8");
+        const tile_9 = document.getElementById("tile_9");
+
+        function sleeve_tile_path(tile, length, shape, cuff) {
+            const extension = cuff === "rolled" ? "svg" : "png";
+            return `jacket_image_generator/grid/tile-${tile}-${length}-${shape}-${cuff}.${extension}`;
+        }
 
         var query_params = `?name=${name_input.value}&collar_select=${collar_select.value}&cuff_select=${cuff_select.value}&length_select=${length_select.value}&shape_select=${shape_select.value}&style_surprise=${document.getElementById("style_surprise").value}`;
 
@@ -132,10 +148,11 @@
             const length_val = length_select.value;
             const shape_val = shape_select.value;
 
-            // collar_img.src = IMAGE_MAP[collar_val];
-            // cuff_img.src = IMAGE_MAP[cuff_val];
-            // length_img.src = IMAGE_MAP[length_val];
-            // shape_img.src = IMAGE_MAP[shape_val];
+            tile_2.src = IMAGE_MAP.collar[collar_val];
+            tile_5.src = collar_val === "collar" ? IMAGE_MAP.tile_5.collar : IMAGE_MAP.tile_5.standard;
+            tile_7.src = sleeve_tile_path(7, length_val, shape_val, cuff_val);
+            tile_9.src = sleeve_tile_path(9, length_val, shape_val, cuff_val);
+            tile_8.src = IMAGE_MAP.body[length_val][shape_val];
 
             query_params = `?name=${name_input.value}&collar_select=${collar_select.value}&cuff_select=${cuff_select.value}&length_select=${length_select.value}&shape_select=${shape_select.value}&style_surprise=${document.getElementById("style_surprise").value}`;
 
