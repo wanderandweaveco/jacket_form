@@ -188,6 +188,9 @@
 
 
         function on_submit() {
+            if (!name_input.reportValidity()) {
+                return false;
+            }
 
             window.location.href = "jacket_form.html" + query_params;
             return false;
